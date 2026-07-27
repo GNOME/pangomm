@@ -1,10 +1,9 @@
 # pango
 
 # Input: install_prefix, install_datadir, install_includedir,
-#        pangomm_pcname, pangomm_api_version, pangomm_requires,
-#        install_pkgconfigdir, install_libdir, build_deprecated_api,
-#        pangomm_major_version, pangomm_minor_version, pangomm_micro_version,
-#        msvc14x_toolset_ver
+#        pangomm_pcname, pangomm_api_version,install_pkgconfigdir,
+#        install_libdir, build_deprecated_api, pangomm_major_version,
+#        pangomm_minor_version, pangomm_micro_version, msvc14x_toolset_ver
 # Output: pkg_conf_data, install_includeconfigdir, pangommconfig_h_meson
 
 pkg_conf_data = configuration_data()

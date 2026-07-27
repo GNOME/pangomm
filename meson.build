@@ -148,11 +148,6 @@ else
 endif
 
 pangomm_build_dep = [glibmm_dep, cairomm_dep, pangocairo_dep]
-pangomm_requires = ' '.join([
-  'glibmm-2.@0@'.format(glibmm_req_minor_ver), glibmm_req,
-  'cairomm-1.@0@'.format(cairomm_req_minor_ver), cairomm_req,
-  'pangocairo', pangocairo_req,
-])
 
 # Some dependencies are required only in maintainer mode and/or if
 # reference documentation shall be built.
