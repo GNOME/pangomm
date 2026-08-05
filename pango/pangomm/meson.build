@@ -3,7 +3,8 @@
 # Input: pangomm_build_dep, pangomm_pcname, maintainer_mode, project_source_root,
 #        generate_binding_py, m4_files, pangomm_libversion, install_includedir,
 #        python3, pangomm_rc, dummy_header_py, gmmproc_dir, build_shared_libs_directly,
-#        msvc14x_toolset_ver, macos_darwin_versions
+#        msvc14x_toolset_ver, macos_darwin_versions, pkgconfig,
+#        pangomm_pkgconfig_vars, pangomm_pkgconfig_uninstalled_vars
 # Output: hg_ccg_basenames, extra_h_files, built_h_file_targets, built_files_root,
 #         pangomm_own_dep
 
@@ -277,4 +278,17 @@ pangomm_own_dep = declare_dependency(
   link_with: pangomm_library,
   include_directories: extra_include_dirs,
   dependencies: pangomm_build_dep
+)
+
+# Generate the pkg-config files
+pkgconfig.generate(
+  pangomm_library,
+  name: 'pangomm',
+  description: 'C++ binding for Pango',
+  filebase: pangomm_pcname,
+  subdirs: pangomm_pcname,
+  url: 'https://gtkmm.gnome.org/',
+  extra_cflags: '-I${libdir}/@0@/include'.format(pangomm_pcname),
+  requires: pangomm_build_dep,
+  variables: pangomm_pkgconfig_vars
 )
